@@ -2,6 +2,8 @@
 
 **A mobile-first weather and storm field-documentation application built with React, TypeScript, and Capacitor.**
 
+> **▶ Try it live: https://kyla-zeit.github.io/storm-chaser-app/** — no install, account, or API key. Allow location access for weather where you are, or use the fallback location. Reports and photos you save stay in your own browser (IndexedDB, with a localStorage fallback); nothing is uploaded.
+
 Storm Chaser brings live weather conditions, location-aware storm documentation, local report storage, photo capture, and map-based review into one field-friendly workflow. It is designed around a simple problem: when severe weather is moving quickly, a user should be able to check conditions, document what they are seeing, and preserve the report without jumping between unrelated apps.
 
 The project combines a responsive React interface with device geolocation, Open-Meteo weather data, Capacitor camera support, local-first persistence, and Leaflet mapping.
@@ -140,14 +142,14 @@ The native path uses Capacitor for camera and geolocation access. Browser fallba
 Field software has to remain useful when a dependency is unavailable, so several failure paths are handled explicitly:
 
 - Weather API failure produces a dedicated retry state instead of a broken dashboard
-- Browser geolocation failure falls back to a default location so weather functionality can continue
+- Browser geolocation failure falls back to a default location (New York) so weather functionality can continue; the dashboard labels it as the default
 - IndexedDB failure falls back to localStorage
 - Native camera access has browser-compatible photo-selection paths
 - Loading states prevent the interface from presenting incomplete weather data as final results
 
 ## Testing
 
-The repository includes Vitest coverage for weather utility behavior, including WMO descriptions and icon selection, along with Playwright browser tooling for UI-level validation.
+The repository includes Vitest coverage for weather utility behavior, including WMO descriptions and icon selection (4 tests), along with Playwright browser tooling for UI-level validation. GitHub Actions runs lint, the tests, and the production build on every push and pull request, and deploys the live demo to GitHub Pages from `main`.
 
 Run the existing checks with:
 
@@ -169,7 +171,7 @@ npm run lint
 ```bash
 git clone https://github.com/Kyla-Zeit/storm-chaser-app.git
 cd storm-chaser-app
-npm install
+npm ci
 npm run dev
 ```
 
@@ -192,7 +194,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Camera and location behavior depends on the permissions granted by the device or emulator.
+Camera and location behavior depends on the permissions granted by the device or emulator. No prebuilt Android APK is published; the live web demo above is the ready-to-use version, and the Android project is for building it yourself.
 
 ## Project structure
 
