@@ -44,8 +44,8 @@ export function useGeolocation() {
           longitude: position.coords.longitude,
         });
       }
-    } catch (err: any) {
-      const msg = err?.message || 'Failed to get location';
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to get location';
       setError(msg);
       // Fallback location
       setLocation({ latitude: 40.7128, longitude: -74.006, locationName: 'New York (default)' });

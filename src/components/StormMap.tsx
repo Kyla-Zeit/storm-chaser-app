@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { StormReport } from '@/types/storm';
+import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 interface Props {
@@ -13,7 +14,7 @@ const STORM_EMOJI: Record<string, string> = {
 
 export function StormMap({ reports }: Props) {
   const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<any>(null);
+  const mapInstanceRef = useRef<LeafletMap | null>(null);
 
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
